@@ -161,12 +161,12 @@ int main() {
         }
 
         
-        while (1) {
+        while (1) { //ini kondisi perulangan dimana isinya true, ketika user ketik huruf selain y, Y, n, atau N program bakal ngulang sampai dia input huruf yang benar
             printf("Mau tambah menu lain? (y/n): ");
             scanf(" %c", &lanjut); //input bakal disimpan di alamat variabel lanjut, pakai %c karena y/n itu 1 charachter
             
             if (lanjut == 'y' || lanjut == 'Y' || lanjut == 'n' || lanjut == 'N') { // decisions
-                break; // Kkalo seandainya memenuhi persyaratan, dia bakal keluar dari loop
+                break; // Kalo seandainya memenuhi persyaratan, dia bakal keluar dari loop
             } else {
                 printf("-> Input tidak valid! Harap masukkan huruf 'y' atau 'n'.\n"); // kalo ga memenuhi, ini output yang ditampilkan
             }
