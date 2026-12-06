@@ -130,67 +130,68 @@ int main() {
     char lanjut = 'y';
 
     // Input data pembeli
-    printf("=== SELAMAT DATANG DI TEN COFFE ===\n");
+    printf("=== SELAMAT DATANG DI TEN COFFE ===\n"); //nampilin teks di layar
     printf("Masukkan Nama Pembeli : ");
-    scanf(" %[^\n]s", nama_pembeli); // 10. String
+    scanf(" %[^\n]s", nama_pembeli); // buat nerima input dan pakai %[^\n]s biar bisa baca string yang ada spasi (string cuma bisa baca sampai newline
     printf("Masukkan Nomor Meja   : ");
-    scanf("%d", &no_meja);
+    scanf("%d", &no_meja); //nerima input dan di simpan di alamat variabel no_meja
 
     // Panggil fungsi tampil menu
-    tampilkanMenu(daftar, 6);
+    tampilkanMenu(daftar, 6); //manggil fungsi buat nampilin daftar 6 menu
 
     // 5. Loops (While utama untuk pemesanan)
-    while (lanjut == 'y' || lanjut == 'Y') {
-        printf("\nPilih nomor menu (1-6): ");
-        scanf("%d", ptr_pilihan); // Input dengan pointer
+    while (lanjut == 'y' || lanjut == 'Y') { //operator assignment, selama input yang dikasih y/Y pembeli bisa nambah pesanan
+        printf("\nPilih nomor menu (1-6): "); 
+        scanf("%d", &ptr_pilihan); // dia bakal baca pilihan no menu dan simpannya di alamat memori
 
         // 4. Decision
-        if (*ptr_pilihan >= 1 && *ptr_pilihan <= 6) {
-            int idx = *ptr_pilihan - 1;
+        if (*ptr_pilihan >= 1 && *ptr_pilihan <= 6) {//keputusan, ini opertor assignment and, kedua kondisi harus true. Nanti di cek, apa inputan yang diberikan sesuai syarat
+            int idx = *ptr_pilihan - 1; //nanti input bakal disimpan lewat alamat memori, dan dikurang 1 karena array dimulai dari 0, nilai bakal disimpan ke variabel idx
             printf("Masukkan jumlah porsi/gelas: ");
-            scanf("%d", &qty);
+            scanf("%d", &qty); //input yang diberikan bakal disimpan ke alamat qty
 
-            if (qty > 0) {
-                tambahPesanan(cart, &jmlCart, daftar, idx, qty);
-                printf("-> Berhasil ditambahkan ke keranjang!\n");
-            } else {
+            if (qty > 0) { //decisions
+                tambahPesanan(cart, &jmlCart, daftar, idx, qty); //pemanggilan fungsi
+                printf("-> Berhasil ditambahkan ke keranjang!\n"); 
+            } else { //kalo ga milih bakal keluar output dibawah
                 printf("-> Jumlah pesanan minimal 1!\n");
             }
-        } else {
+        } else { //ini juga sama, kalo ga memenuhi syarat pertama bakal print ini kalo input angka <=0 atau >6
             printf("-> Pilihan menu tidak valid!\n");
         }
 
-        // Validasi input y/n: Loop terus sampai user mengetik 'y', 'Y', 'n', atau 'N'
+        
         while (1) {
             printf("Mau tambah menu lain? (y/n): ");
-            scanf(" %c", &lanjut);
+            scanf(" %c", &lanjut); //input bakal disimpan di alamat variabel lanjut, pakai %c karena y/n itu 1 charachter
             
-            if (lanjut == 'y' || lanjut == 'Y' || lanjut == 'n' || lanjut == 'N') {
-                break; // Keluar dari loop validasi jika input benar
+            if (lanjut == 'y' || lanjut == 'Y' || lanjut == 'n' || lanjut == 'N') { // decisions
+                break; // Kkalo seandainya memenuhi persyaratan, dia bakal keluar dari loop
             } else {
-                printf("-> Input tidak valid! Harap masukkan huruf 'y' atau 'n'.\n");
+                printf("-> Input tidak valid! Harap masukkan huruf 'y' atau 'n'.\n"); // kalo ga memenuhi, ini output yang ditampilkan
             }
         }
     }
 
     // Jika keranjang ada isinya, hitung dan cetak struk
-    if (jmlCart > 0) {
-        int hargaList[10];
-        for(int i = 0; i < jmlCart; i++) {
-            hargaList[i] = cart[i].subtotal;
+    if (jmlCart > 0) { //decisions
+        int hargaList[10]; //variabel array buat nampung 10 karakter
+        for(int i = 0; i < jmlCart; i++) { //perulangan, tiap i < jmlCart ; i++
+            hargaList[i] = cart[i].subtotal; //nilai subtotal harga dari tiap produk yang ada di cart bakal dipindahin ke hargaList
         }
 
-        int total_awal = hitungRekursif(hargaList, jmlCart); // Rekursif
+        int total_awal = hitungRekursif(hargaList, jmlCart); // kita manggil fungsi rekursif dengan argumenn hargaList dan jmlCart terus hasilnya bakal disimpan ke total_awal
         
-        int total_akhir = total_awal;
-        tambahPajak(&total_akhir); // Pointer pajak
+        int total_akhir = total_awal; //nilai dari total_awal bakal di simpan ke kanan, yaitu variabel total_akhir
+        tambahPajak(&total_akhir); /* manggil fungsi buat hitung pajak 10%, kita pakai pointer biar nanti hasil akhirnya itu berubah juga diluar fungsi.
+                                    Karena fungsi itu langsung datang ke alamat memorinya*/
         
-        int pajak = total_akhir - total_awal;
+        int pajak = total_akhir - total_awal; //exprssion, nilai dari pengurangan total_akhir - total_awal bakal disimpan ke variabel pajak
 
         // Panggil fungsi cetak struk
-        tampilkanStruk(myStore, nama_pembeli, no_meja, cart, jmlCart, total_awal, pajak, total_akhir);
+        tampilkanStruk(myStore, nama_pembeli, no_meja, cart, jmlCart, total_awal, pajak, total_akhir); //ini kita panggil fungsi lagi dengan 8 argumen
     } else {
-        printf("\nBelum ada pesanan yang dibuat.\n");
+        printf("\nBelum ada pesanan yang dibuat.\n"); //output yang bakal ditampilin ke layar
     }
 
     return 0;
