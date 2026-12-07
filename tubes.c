@@ -1,62 +1,76 @@
-#include <stdio.h>
-#include <string.h>
+#include <stdio.h> //stdio.h digunakan untuk input dan output standar
+#include <string.h> //string.h digunakan untuk manipulasi string
 
-// 3 STRUCT
-struct Toko {
-    char nama[30];
+//STRUCT
+struct Toko
+{
+    char nama[30];  //char array untuk menyimpan nama sebanyak 30 karakter 
     char alamat[50];
 };
 
-struct Menu {
-    char nama[30]; // 10. STRING
-    int harga;
+struct Menu 
+{
+    char nama[50]; // char array untuk menyimpan nama menu sebanyak 50 karakter
+    int harga;     //int untuk menyimpan harga menu 
 };
 
-struct Keranjang {
-    char nama[30];
-    int qty;
-    int harga_satuan;
-    int subtotal;
+struct Keranjang 
+{
+    char nama[50];      //char nama untuk menyimpan nama sebanyak 50 karakter
+    int qty;            //int qty untuk menyimpan jumlah pesanan
+    int harga_satuan;   //int harga_satuan untuk menyumoan harga satuan
+    int subtotal;       //int subtotal untuk menyimpan subtotal harga
 };
 
-// Fungsi 1: Mengatur info toko (Pointer)
-void setToko(struct Toko *t) {
-    strcpy(t->nama, "TEN COFFE & KITCHEN");
+//Fungsi di luar main
+
+//---Fungsi  1: Mengatur informasi toko menggunakan pointer---//
+void setToko(struct Toko *t)                            // Pointer: Menggunakan pointer untuk mengakses dan memodifikasi data struct 
+{
+    strcpy(t->nama, "TEN COFFE & KITCHEN");             //Menggunakan strncpy untuk menyalin string nama ke dalam struct Toko
     strcpy(t->alamat, "Jl. Teuku Amir Hamzah, Medan");
 }
 
-// Fungsi 2: Menampilkan menu (Basic I/O & Loops)
-void tampilkanMenu(struct Menu daftar[], int jml) {
+//---Fungsi 2 : Menampilkan Daftar Menu menggunakan Array dan Looping---//
+void tampilkanMenu(struct Menu daftar[], int jml) //void: Fungsi ini tidak mengembalikan nilai, hanya menampilkan menu ke layar
+{  
+    // Basic I/O : Menggunakan printf untuk menampilkan teks informasi menu
     printf("\n=== DAFTAR MENU TEN COFFE ===\n");
-    for (int i = 0; i < jml; i++) {
-        // 3. Operator & Expression
+    for (int i = 0; i < jml; i++)  //Looping: Menggunakan for loop untuk iterasi melalui array menu
+    {
+        // Operator & Expression : Mengakses elemen array menggunakan indeks
         printf("%d. %s - Rp %d\n", i + 1, daftar[i].nama, daftar[i].harga);
     }
 }
 
-// Fungsi 3: Menghitung total harga (Rekursif)
-int hitungRekursif(int harga[], int n) {
-    if (n <= 0) return 0; // Base case (kondisi berhenti)
-    return harga[n - 1] + hitungRekursif(harga, n - 1); // 3. Operator
+//---Fungsi 3: Menghitung Total Harga (Rekursif)---//
+int hitungRekursif(int harga[], int n) // 
+{
+    if (n <= 0) return 0; // Base case (kondisi berhenti) jika tidak ada item maka harga adalah 0
+    return harga[n - 1] + hitungRekursif(harga, n - 1); //Operator  & Expression: Mengembalikan nilai 0 sebagai total harga
 }
 
-// Fungsi 4: Menghitung pajak (Pointer & Decision)
+//--- Fungsi 4: Menghitung pajak menggunakan Pointer & Decision ---//
 void tambahPajak(int *total) {
     // 4. Decision (If-Else) & 3. Operator (Penambahan Pajak 10%)
     int pajak = *total * 0.10;
     *total += pajak;
 }
 
-// Fungsi 5: Menambahkan item ke keranjang (Otomatis gabung jika menu sama)
-void tambahPesanan(struct Keranjang cart[], int *jmlCart, struct Menu daftar[], int idx, int qty) {
-    int sudahAda = -1;
+//---Fungsi 5: Menambahkan item ke keranjang dan otomatis gabung kalau menunya sama---//
+void tambahPesanan(struct Keranjang cart[], int *jmlCart, struct Menu daftar[], int idx, int qty)
+{
+    int sudahAda = -1;    // Inisialisasi variabel untuk mengecek apakah item sudah ada di keranjang
 
-    for (int i = 0; i < *jmlCart; i++) {
-        if (strcmp(cart[i].nama, daftar[idx].nama) == 0) {
-            sudahAda = i;
-            break;
+    for (int i = 0; i < *jmlCart; i++)
+     {
+        if (strcmp(cart[i].nama, daftar[idx].nama) == 0) //Decision(If-Else): Jika nama menu sama maka gabungkan
+        {
+            sudahAda = i; // Menyimpan indeks item yang sudah ada di keranjang
+            break;        // Keluar dari loop karena item sudah ditemukan
         }
     }
+}
 
     if (sudahAda != -1) { //jika menunya sudah pernah dipilih sebelumnya, dibagian ini tinggal menambah jumlah yang baru ke yang lama
         cart[sudahAda].qty += qty; //menghitung ulang subtotalnya dengan jumlah yg baru dikali harga satuan yang ada di keranjang
