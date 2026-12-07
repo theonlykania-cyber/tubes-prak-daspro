@@ -19,14 +19,10 @@ struct Keranjang {
     int subtotal;
 };
 
-// ==========================================
-// FUNGSI DI LUAR MAIN
-// ==========================================
-
 // Fungsi 1: Mengatur info toko (Pointer)
 void setToko(struct Toko *t) {
     strcpy(t->nama, "TEN COFFE & KITCHEN");
-    strcpy(t->alamat, "Jl. Contoh No. 123, Kotamu");
+    strcpy(t->alamat, "Jl. Teuku Amir Hamzah, Medan");
 }
 
 // Fungsi 2: Menampilkan menu (Basic I/O & Loops)
