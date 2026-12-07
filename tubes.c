@@ -137,7 +137,7 @@ int main() {
 
     while (lanjut == 'y' || lanjut == 'Y') { //operator assignment, selama input yang dikasih y/Y pembeli bisa nambah pesanan
         printf("\nPilih nomor menu (1-6): "); //menampilkan teks dilayar agar pembeli menginput menu apa aja yang dipesan
-        scanf("%d", &ptr_pilihan); //dia bakal baca pilihan no menu dan simpannya di alamat memori
+        scanf("%d", ptr_pilihan); //dia bakal baca pilihan no menu dan simpannya di alamat memori
 
         if (*ptr_pilihan >= 1 && *ptr_pilihan <= 6) {//keputusan, ini opertor assignment and, kedua kondisi harus true. Nanti di cek, apa inputan yang diberikan sesuai syarat
             int idx = *ptr_pilihan - 1; //nanti input bakal disimpan lewat alamat memori, dan dikurang 1 karena array dimulai dari 0, nilai bakal disimpan ke variabel idx
