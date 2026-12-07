@@ -20,7 +20,7 @@ struct Keranjang {
 };
 
 // ==========================================
-// 6 FUNGSI DI LUAR MAIN
+// FUNGSI DI LUAR MAIN
 // ==========================================
 
 // Fungsi 1: Mengatur info toko (Pointer)
@@ -62,35 +62,37 @@ void tambahPesanan(struct Keranjang cart[], int *jmlCart, struct Menu daftar[], 
         }
     }
 
-    if (sudahAda != -1) {
-        cart[sudahAda].qty += qty;
+    if (sudahAda != -1) { //jika menunya sudah pernah dipilih sebelumnya, dibagian ini tinggal menambah jumlah yang baru ke yang lama
+        cart[sudahAda].qty += qty; //menghitung ulang subtotalnya dengan jumlah yg baru dikali harga satuan yang ada di keranjang
         cart[sudahAda].subtotal = cart[sudahAda].qty * cart[sudahAda].harga_satuan;
-    } else {
-        strcpy(cart[*jmlCart].nama, daftar[idx].nama);
-        cart[*jmlCart].qty = qty;
-        cart[*jmlCart].harga_satuan = daftar[idx].harga;
-        cart[*jmlCart].subtotal = daftar[idx].harga * qty;
-        (*jmlCart)++;
+    } else { //kalau menunya belum ada di keranjang, kita memasukkan data baru ke slot array cart berikutnya
+        strcpy(cart[*jmlCart].nama, daftar[idx].nama); //
+        cart[*jmlCart].qty = qty; //memasukkan jumlaah porsi yang dibesar
+        cart[*jmlCart].harga_satuan = daftar[idx].harga; //mengambil harga asli didaftar menu
+        cart[*jmlCart].subtotal = daftar[idx].harga * qty; //hitung subtotal dengan harga dikali jumlah pesanan
+        (*jmlCart)++; //menambah jumlah menu yang berbeda dikeranjang
     }
 }
 
-// Fungsi 6: Mencetak struk kasir
+//untuk menampilkan struk belanjaan yang lengkap di layar 
 void tampilkanStruk(struct Toko t, char namaPembeli[], int noMeja, struct Keranjang cart[], int jmlItem, int totalAwal, int pajak, int totalAkhir) {
     printf("\n==================================\n");
-    printf("         %s      \n", t.nama);
-    printf("==================================\n");
-    printf(" %s\n", t.alamat);
+    printf("         %s      \n", t.nama); //menampilkan nama toko
+    printf("==================================\n"); //menampilkan alamat toko
+    printf(" %s\n", t.alamat); //menampilkan alamat toko
     printf("----------------------------------\n");
-    printf(" Nama Pembeli : %s\n", namaPembeli);
-    printf(" No. Meja     : %d\n", noMeja);
-    printf(" Pembayaran   : QRIS\n");
+    printf(" Nama Pembeli : %s\n", namaPembeli); //menampilkan nama pembeli 
+    printf(" No. Meja     : %d\n", noMeja); //menampilkan nomor meja pembeli
+    printf(" Pembayaran   : QRIS\n"); //
     printf("----------------------------------\n");
-    
+
+    //looping buat menyetak semua item yang dibeli oleh pembeli satu per satu dari keranjang
     for(int i = 0; i < jmlItem; i++) {
         printf(" %s\n", cart[i].nama);
         printf(" %dx   @%d          Rp %d\n", cart[i].qty, cart[i].harga_satuan, cart[i].subtotal);
     }
-    
+
+    //bagian ini menampilkan rincian akhir seperti subtotal, pajak dan total bayar
     printf("----------------------------------\n");
     printf(" Subtotal               Rp %-6d\n", totalAwal);
     printf(" Pajak (10%)            Rp %-6d\n", pajak);
@@ -107,13 +109,13 @@ void tampilkanStruk(struct Toko t, char namaPembeli[], int noMeja, struct Keranj
 // ==========================================
 int main() {
     struct Toko myStore;
-    setToko(&myStore); 
+    setToko(&myStore); //unutuk memanggil fungsi supaya ngeset data nama dan alamat toko pakai pointer
 
-    // 2. Variable & Memory Address untuk Pembeli
-    char nama_pembeli[30];
+    //variabel untuk menyimpan data pembeli
+    char nama_pembeli[30]; 
     int no_meja;
 
-    struct Menu daftar[6] = {
+    struct Menu daftar[6] = { //array of struct untuk menampung daftar menu makanan dan minuman beserta harganya
         {"Bakso", 20000},
         {"Ayam Rica", 25000},
         {"Pempek", 15000},
@@ -123,28 +125,25 @@ int main() {
     };
 
     struct Keranjang cart[10];
-    int jmlCart = 0;
+    int jmlCart = 0; //tanda bahwa di keranjang dimulai dari 0 item
 
     int pilihan, qty;
-    int *ptr_pilihan = &pilihan; 
-    char lanjut = 'y';
+    int *ptr_pilihan = &pilihan; //ponter yang menunjuk ke alamat memori variabel pilihan
+    char lanjut = 'y'; //variabel untuk mengontrol perulangan nambah menu, jika pengguna mengetik y maka otomatis akan lanjut
 
-    // Input data pembeli
+    // untuk mwnginpur data pembeli
     printf("=== SELAMAT DATANG DI TEN COFFE ===\n"); //nampilin teks di layar
     printf("Masukkan Nama Pembeli : ");
     scanf(" %[^\n]s", nama_pembeli); // buat nerima input dan pakai %[^\n]s biar bisa baca string yang ada spasi (string cuma bisa baca sampai newline
     printf("Masukkan Nomor Meja   : ");
     scanf("%d", &no_meja); //nerima input dan di simpan di alamat variabel no_meja
 
-    // Panggil fungsi tampil menu
     tampilkanMenu(daftar, 6); //manggil fungsi buat nampilin daftar 6 menu
 
-    // 5. Loops (While utama untuk pemesanan)
     while (lanjut == 'y' || lanjut == 'Y') { //operator assignment, selama input yang dikasih y/Y pembeli bisa nambah pesanan
         printf("\nPilih nomor menu (1-6): "); 
         scanf("%d", &ptr_pilihan); // dia bakal baca pilihan no menu dan simpannya di alamat memori
 
-        // 4. Decision
         if (*ptr_pilihan >= 1 && *ptr_pilihan <= 6) {//keputusan, ini opertor assignment and, kedua kondisi harus true. Nanti di cek, apa inputan yang diberikan sesuai syarat
             int idx = *ptr_pilihan - 1; //nanti input bakal disimpan lewat alamat memori, dan dikurang 1 karena array dimulai dari 0, nilai bakal disimpan ke variabel idx
             printf("Masukkan jumlah porsi/gelas: ");
@@ -159,7 +158,6 @@ int main() {
         } else { //ini juga sama, kalo ga memenuhi syarat pertama bakal print ini kalo input angka <=0 atau >6
             printf("-> Pilihan menu tidak valid!\n");
         }
-
         
         while (1) { //ini kondisi perulangan dimana isinya true, ketika user ketik huruf selain y, Y, n, atau N program bakal ngulang sampai dia input huruf yang benar
             printf("Mau tambah menu lain? (y/n): ");
