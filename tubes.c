@@ -27,7 +27,7 @@ struct Keranjang
 //---Fungsi  1: Mengatur informasi toko menggunakan pointer---//
 void setToko(struct Toko *t)                            // Pointer: Menggunakan pointer untuk mengakses dan memodifikasi data struct 
 {
-    strcpy(t->nama, "TEN COFFE & KITCHEN");             //Menggunakan strncpy untuk menyalin string nama ke dalam struct Toko
+    strcpy(t->nama, "NIMIKA RESTO");                    //Menggunakan strncpy untuk menyalin string nama ke dalam struct Toko
     strcpy(t->alamat, "Jl. Teuku Amir Hamzah, Medan");
 }
 
@@ -35,7 +35,7 @@ void setToko(struct Toko *t)                            // Pointer: Menggunakan 
 void tampilkanMenu(struct Menu daftar[], int jml) //void: Fungsi ini tidak mengembalikan nilai, hanya menampilkan menu ke layar
 {  
     // Basic I/O : Menggunakan printf untuk menampilkan teks informasi menu
-    printf("\n=== DAFTAR MENU TEN COFFE ===\n");
+    printf("\n=== DAFTAR MENU NIMIKA RESTO ===\n");
     for (int i = 0; i < jml; i++)  //Looping: Menggunakan for loop untuk iterasi melalui array menu
     {
         // Operator & Expression : Mengakses elemen array menggunakan indeks
@@ -141,7 +141,7 @@ int main() {
     char lanjut = 'y'; //variabel untuk mengontrol perulangan nambah menu, jika pengguna mengetik y maka otomatis akan lanjut
 
     // untuk mwnginput data pembeli
-    printf("=== SELAMAT DATANG DI TEN COFFE ===\n"); //nampilin teks di layar
+    printf("=== SELAMAT DATANG di NIMIKA RESTO ===\n"); //nampilin teks di layar
     printf("Masukkan Nama Pembeli : "); //menampilkan teks dilayar agar pembeli menginput nama
     scanf(" %[^\n]s", nama_pembeli); //nerima input dan di simpan di alamat variabel nama_pembeli
     printf("Masukkan Nomor Meja   : "); //menampilkan teks dilayar agar pembeli menginput nomor meja
