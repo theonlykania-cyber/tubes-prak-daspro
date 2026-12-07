@@ -43,7 +43,7 @@ void tampilkanMenu(struct Menu daftar[], int jml) //void: Fungsi ini tidak menge
     }
 }
 
-//---Fungsi 3: Menghitung Total Harga (Rekursif)---//
+//---Fungsi 3: Menghitung Total Harga menggunakan Fungsi Rekursif---//
 int hitungRekursif(int harga[], int n) // 
 {
     if (n <= 0) return 0; // Base case (kondisi berhenti) jika tidak ada item maka harga adalah 0
@@ -51,8 +51,9 @@ int hitungRekursif(int harga[], int n) //
 }
 
 //--- Fungsi 4: Menghitung pajak menggunakan Pointer & Decision ---//
-void tambahPajak(int *total) {
-    // 4. Decision (If-Else) & 3. Operator (Penambahan Pajak 10%)
+void tambahPajak(int *total)
+{
+    // Operator (Penambahan Pajak 10%)
     int pajak = *total * 0.10;
     *total += pajak;
 }
@@ -72,20 +73,26 @@ void tambahPesanan(struct Keranjang cart[], int *jmlCart, struct Menu daftar[], 
     }
 }
 
-    if (sudahAda != -1) { //jika menunya sudah pernah dipilih sebelumnya, dibagian ini tinggal menambah jumlah yang baru ke yang lama
+    if (sudahAda != -1) 
+    { //jika menunya sudah pernah dipilih sebelumnya, dibagian ini tinggal menambah jumlah yang baru ke yang lama
+       
         cart[sudahAda].qty += qty; //menghitung ulang subtotalnya dengan jumlah yg baru dikali harga satuan yang ada di keranjang
         cart[sudahAda].subtotal = cart[sudahAda].qty * cart[sudahAda].harga_satuan;
+        
     } else { //kalau menunya belum ada di keranjang, kita memasukkan data baru ke slot array cart berikutnya
+        
         strcpy(cart[*jmlCart].nama, daftar[idx].nama); //menyalin nama menu dari daftar menu asli terus menempelkannya ke dalam keranjang belanja pembeli
         cart[*jmlCart].qty = qty; //memasukkan jumlaah porsi yang dibesar
         cart[*jmlCart].harga_satuan = daftar[idx].harga; //mengambil harga asli didaftar menu
         cart[*jmlCart].subtotal = daftar[idx].harga * qty; //hitung subtotal dengan harga dikali jumlah pesanan
         (*jmlCart)++; //menambah jumlah menu yang berbeda dikeranjang
+        
     }
 }
 
 //untuk menampilkan struk belanjaan yang lengkap di layar 
-void tampilkanStruk(struct Toko t, char namaPembeli[], int noMeja, struct Keranjang cart[], int jmlItem, int totalAwal, int pajak, int totalAkhir) {
+void tampilkanStruk(struct Toko t, char namaPembeli[], int noMeja, struct Keranjang cart[], int jmlItem, int totalAwal, int pajak, int totalAkhir) 
+{
     printf("\n==================================\n"); //sebagai tanda pembatas supaya lebih rapi dan akan ditampilkan dilayar
     printf("         %s      \n", t.nama); //menampilkan nama toko
     printf("==================================\n"); //sebagai tanda pembatas supaya lebih rapi dan akan ditampilkan dilayar
@@ -96,10 +103,11 @@ void tampilkanStruk(struct Toko t, char namaPembeli[], int noMeja, struct Keranj
     printf(" Pembayaran   : QRIS\n"); //menampilkan teks mengenai metode pembayaran yang dilakukan
     printf("----------------------------------\n"); //sebagai tanda pembatas supaya lebih rapi dan akan ditampilkan dilayar
 
-    for(int i = 0; i < jmlItem; i++) { //looping buat menyetak semua item yang dibeli oleh pembeli satu per satu dari keranjang
+    for(int i = 0; i < jmlItem; i++)
+        { //looping buat menyetak semua item yang dibeli oleh pembeli satu per satu dari keranjang
         printf(" %s\n", cart[i].nama); //untuk mencetak nama makanan atau minuman yang sedang dicek di saaat itu juga
         printf(" %dx   @%d          Rp %d\n", cart[i].qty, cart[i].harga_satuan, cart[i].subtotal); //ini perintah untuk mencetak rincian harganya secara rapi dilayar
-    }
+        }
 
     //bagian ini menampilkan rincian akhir seperti subtotal, pajak dan total bayar
     printf("----------------------------------\n"); //sebagai tanda pembatas supaya lebih rapi dan akan ditampilkan dilayar
@@ -116,7 +124,8 @@ void tampilkanStruk(struct Toko t, char namaPembeli[], int noMeja, struct Keranj
 // ==========================================
 // FUNGSI UTAMA (MAIN)
 // ========================================== 
-int main() {
+int main() 
+{
     struct Toko myStore; //membuat sebuah variabel tunggal bernama myStore dengan tipe data struct toko
     setToko(&myStore); //unutuk memanggil fungsi supaya ngeset data nama dan alamat toko pakai pointer
 
@@ -124,7 +133,8 @@ int main() {
     char nama_pembeli[30]; //membuat sebuah kotak penyimpanan berlabel nama_pembeli yang bertipe data char, jadi sistem hanya menerima dalam bentuk karakter aja
     int no_meja; //membuat sebuah kotak penyimpanan berlabel no_meja yang betipe data int, jadi sistem hanya menerima dalam bentuk angka aja
 
-    struct Menu daftar[6] = { //array of struct untuk menampung daftar menu makanan dan minuman beserta harganya
+    struct Menu daftar[6] =
+    { //array of struct untuk menampung daftar menu makanan dan minuman beserta harganya
         {"Bakso", 20000},
         {"Ayam Rica", 25000},
         {"Pempek", 15000},
@@ -158,7 +168,8 @@ int main() {
             printf("Masukkan jumlah porsi/gelas: "); //menampilkan teks dilayar agar pembeli menginput porsi yang dipesan
             scanf("%d", &qty); //input yang diberikan bakal disimpan ke alamat qty
 
-            if (qty > 0) { //decisions
+            if (qty > 0) 
+            { //decisions
                 tambahPesanan(cart, &jmlCart, daftar, idx, qty); //pemanggilan fungsi
                 printf("-> Berhasil ditambahkan ke keranjang!\n"); 
             } else { //kalo ga milih bakal keluar output dibawah
@@ -181,9 +192,11 @@ int main() {
     }
 
     // Jika keranjang ada isinya, hitung dan cetak struk
-    if (jmlCart > 0) { //decisions
+    if (jmlCart > 0)
+{ //decisions
         int hargaList[10]; //variabel array buat nampung 10 karakter
-        for(int i = 0; i < jmlCart; i++) { //perulangan, tiap i < jmlCart ; i++
+        for(int i = 0; i < jmlCart; i++) 
+        { //perulangan, tiap i < jmlCart ; i++
             hargaList[i] = cart[i].subtotal; //nilai subtotal harga dari tiap produk yang ada di cart bakal dipindahin ke hargaList
         }
 
